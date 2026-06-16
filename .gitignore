@@ -1,0 +1,13 @@
+# Build output
+/geonera-ch-sync
+*.exe
+
+# Environment — contains secrets
+.env
+
+# IDE
+.idea/
+*.iml
+
+# Go
+vendor/
