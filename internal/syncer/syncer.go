@@ -2,11 +2,11 @@
 // corresponding Parquet files from Cloudflare R2 into ClickHouse.
 //
 // Flow per tick iteration:
-//  1. Read cursor from geonera.sync_cursor (PG updated_at watermark).
-//  2. Fetch up to BatchSize CONFIRMED states from PG updated after cursor.
+//  1. Read the cursor from geonera.sync_cursor (PG updated_at watermark).
+//  2. Fetch up to BatchSize CONFIRMED states from PG updated after the cursor.
 //  3. For each state: syncTick or syncCandle (insert from R2 via s3() function).
 //  4. Persist the new cursor (max updated_at of the batch).
-//  5. If batch was full (caught up), loop immediately; otherwise sleep Interval.
+//  5. If the batch was full (caught up), loop immediately; otherwise sleep Interval.
 package syncer
 
 import (
@@ -32,7 +32,7 @@ func New(cfg *config.Config, pg *pgclient.Client, ch *chclient.Client) *Syncer {
 	return &Syncer{cfg: cfg, pg: pg, ch: ch}
 }
 
-// Run blocks until ctx is cancelled, running the sync loop.
+// Run blocks until ctx is canceled, running the sync loop.
 func (s *Syncer) Run(ctx context.Context) {
 	cursor, err := s.ch.ReadCursor(ctx, cursorKey)
 	if err != nil {

@@ -166,7 +166,7 @@ func (c *Client) ReadCursor(ctx context.Context, name string) (time.Time, error)
 	return t, nil
 }
 
-// WriteCursor persists cursor t under name into geonera.sync_cursor.
+// WriteCursor persists cursor under name into geonera.sync_cursor.
 func (c *Client) WriteCursor(ctx context.Context, name string, t time.Time) error {
 	return c.Exec(ctx, fmt.Sprintf(
 		`INSERT INTO %s.sync_cursor (name, value, updated) VALUES ('%s', '%s', now64(3))`,
