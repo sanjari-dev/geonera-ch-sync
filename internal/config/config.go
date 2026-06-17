@@ -55,7 +55,7 @@ func Load() (*Config, error) {
 			SecretKey: require("R2_SECRET_KEY"),
 		},
 		Sync: SyncConfig{
-			Interval:  parseDuration(getOr("SYNC_INTERVAL", "5m")),
+			Interval:  parseDuration(getOr("SYNC_INTERVAL", "1m")),
 			BatchSize: parseInt(getOr("SYNC_BATCH_SIZE", "200")),
 		},
 	}
